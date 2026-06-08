@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luma Arquitetura | Escritório de Arquitetura</title>
+    <style>
+        /* Importando Fontes do Google */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Open+Sans:wght@300;400&display=swap');
+
+        /* Variáveis de Cores */
+        :root {
+            --cor-primaria: #1a1a1a;
+            --cor-secundaria: #f4f4f4;
+            --cor-destaque: #bda87f; /* Tom dourado/areia elegante */
+            --cor-texto: #333333;
+        }
+
+        /* Reset Básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--cor-texto);
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+        }
+
+        /* Cabeçalho / Menu */
+        header {
+            background-color: #000000;
+            padding: 20px 5% 20px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+            transition: padding 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 12px 5% 12px 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            max-height: 45px;
+        }
+
+        .logo-texto {
+            display: flex;
+            flex-direction: column;
+            margin-left: 14px;
+            line-height: 1.1;
+            border-left: 1px solid rgba(255,255,255,0.3);
+            padding-left: 14px;
+        }
+
+        .logo-texto .nome {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .logo-texto .slogan {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: var(--cor-destaque);
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--cor-destaque);
+        }
+
+        /* Seção Hero (Banner Principal) */
+        .hero {
+            height: 100vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #ffffff;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            background-color: var(--cor-destaque);
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #a38f68;
+        }
+
+        /* Seções Genéricas */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 60px;
+            color: var(--cor-primaria);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Sobre Nós */
+        .sobre-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .sobre-texto {
+            flex: 1;
+        }
+
+        .sobre-imagem {
+            flex: 1;
+            background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Projetos / Portfólio */
+        .projetos {
+            background-color: var(--cor-secundaria);
+        }
+
+        .grid-projetos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .projeto-item {
+            position: relative;
+            overflow: hidden;
+            height: 350px;
+            cursor: pointer;
+        }
+
+        .projeto-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .projeto-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .projeto-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: #ffffff;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .projeto-item:hover .projeto-info {
+            opacity: 1;
+        }
+
+        /* Contato */
+        .contato-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contato-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .contato-form input, .contato-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccc;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 16px;
+        }
+
+        .contato-form textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        .contato-form button {
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Nova Secção IA */
+        .ai-section {
+            background-color: var(--cor-secundaria);
+            text-align: center;
+        }
+
+        .ai-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .ai-container textarea {
+            width: 100%;
+            height: 100px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 16px;
+            margin-bottom: 20px;
+            resize: none;
+            border-radius: 4px;
+        }
+
+        .ai-result-box {
+            margin-top: 30px;
+            text-align: left;
+            display: none;
+            background-color: #fcfbf9;
+            padding: 25px;
+            border-left: 4px solid var(--cor-destaque);
+            border-radius: 0 4px 4px 0;
+            font-size: 15px;
+        }
+
+        .ai-concept strong {
+            color: var(--cor-primaria);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Animação de Carregamento (Spinner) */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--cor-destaque);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Botão flutuante WhatsApp */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            background-color: #25d366;
+            color: #ffffff;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        .whatsapp-btn svg {
+            width: 28px;
+            height: 28px;
+            fill: #ffffff;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--cor-primaria);
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        /* Responsividade para Celulares */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .sobre-container {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <a href="#" class="logo">
+            <img src="img/logo.png" alt="Logo do Escritório de Arquitetura">
+            <div class="logo-texto">
+                <span class="nome">Luma Arquitetura</span>
+                <span class="slogan">Transformação na Prática</span>
+            </div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">O Escritório</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#ia-inspiracao">Inspiração IA</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Banner Principal -->
+    <section id="home" class="hero">
+        <h1>Arquitetura com Propósito</h1>
+        <p>Transformamos espaços através de um design minimalista, funcional e atemporal. Descubra uma nova forma de viver.</p>
+        <a href="#projetos" class="btn">Ver Portfólio</a>
+    </section>
+
+    <!-- Sobre o Escritório -->
+    <section id="sobre">
+        <h2 class="section-title">O Escritório</h2>
+        <div class="sobre-container">
+            <div class="sobre-imagem"></div>
+            <div class="sobre-texto">
+                <p>No <strong>Luma Arquitetura</strong>, acreditamos que a arquitetura deve servir as pessoas. Fundado em 2015, nosso escritório é especializado em projetos residenciais de alto padrão e corporativos.</p>
+                <br>
+                <p>Nossa abordagem une estética apurada com soluções técnicas inovadoras, priorizando a iluminação natural, a integração dos ambientes e o uso de materiais sustentáveis. Cada projeto é único, pensado exclusivamente para o estilo de vida de cada cliente.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfólio / Projetos -->
+    <section id="projetos" class="projetos">
+        <h2 class="section-title">Nossos Projetos</h2>
+        <div class="grid-projetos">
+            <!-- Projeto 1 -->
+            <div class="projeto-item">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Casa de Campo">
+                <div class="projeto-info">
+                    <h3>Residência Colinas</h3>
+                    <p>Arquitetura Residencial</p>
+                </div>
+            </div>
+            <!-- Projeto 2 -->
+            <div class="projeto-item">
+                <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior Minimalista">
+                <div class="projeto-info">
+                    <h3>Apartamento Horizonte</h3>
+                    <p>Design de Interiores</p>
+                </div>
+            </div>
+            <!-- Projeto 3 -->
+            <div class="projeto-item">
+                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Escritório Comercial">
+                <div class="projeto-info">
+                    <h3>Sede Agência XYZ</h3>
+                    <p>Arquitetura Corporativa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inspiração IA com Gemini API -->
+    <section id="ia-inspiracao" class="ai-section">
+        <h2 class="section-title">Descubra o Seu Estilo ✨</h2>
+        <div class="ai-container">
+            <p style="margin-bottom: 20px;">Não sabe por onde começar? Descreva o ambiente dos seus sonhos e o nosso assistente de Inteligência Artificial criará um conceito arquitetónico exclusivo para si em segundos.</p>
+            
+            <textarea id="user-dream" placeholder="Ex: Gostava de uma sala de estar acolhedora, com toques de madeira, muita luz natural e espaço para ler livros..."></textarea>
+            
+            <button onclick="generateConcept()" id="ai-btn" class="btn">Gerar Conceito Mágico ✨</button>
+            
+            <div id="ai-result" class="ai-result-box">
+                <!-- Os resultados da API aparecerão aqui -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+        <h2 class="section-title">Vamos Conversar?</h2>
+        <div class="contato-container">
+            <p>Tem um projeto em mente? Preencha o formulário abaixo e nossa equipe entrará em contato com você o mais breve possível.</p>
+            
+            <!-- Formulário atualizado com o FormSubmit -->
+            <!-- TROQUE 'seu-email@exemplo.com' PELO SEU E-MAIL REAL ABAIXO -->
+            <form action="https://formsubmit.co/lumaarqdesigns@gmail.com" method="POST" class="contato-form">
+                <!-- O FormSubmit exige o atributo 'name' em cada campo -->
+                <input type="text" name="nome" placeholder="Seu Nome" required>
+                <input type="email" name="email" placeholder="Seu E-mail" required>
+                <input type="text" name="assunto" placeholder="Assunto (Ex: Projeto Residencial)">
+                <textarea name="mensagem" placeholder="Fale um pouco sobre o seu projeto..." required></textarea>
+                
+                <!-- Campos ocultos de configuração do FormSubmit (Opcional) -->
+                <input type="hidden" name="_subject" value="Novo Contato - Site Luma Arquitetura">
+                <input type="hidden" name="_captcha" value="false">
+                
+                <button type="submit" class="btn">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Botão flutuante WhatsApp -->
+    <a href="https://wa.me/553183942557" class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Luma Arquitetura Todos os direitos reservados. | Belo Horizonte, MG</p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            document.querySelector('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+
+    <!-- Lógica da API do Gemini -->
+    <script>
+        const apiKey = ""; // A chave é injetada automaticamente pelo ambiente de execução do Canvas
+
+        async function generateConcept() {
+            const userInput = document.getElementById('user-dream').value;
+            const resultDiv = document.getElementById('ai-result');
+            const button = document.getElementById('ai-btn');
+
+            if (!userInput.trim()) {
+                resultDiv.style.display = "block";
+                resultDiv.innerHTML = "<p style='color: #d9534f; text-align: center;'>Por favor, descreva o espaço dos seus sonhos primeiro! 🏡</p>";
+                return;
+            }
+
+            // Estado de carregamento
+            button.disabled = true;
+            button.style.opacity = "0.7";
+            button.innerHTML = "A projetar... ✨";
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = "<div class='loader'></div><p style='text-align: center;'>A consultar a nossa IA especializada em arquitetura...</p>";
+
+            const prompt = `Atue como um arquiteto experiente e inspirador de um escritório de alto padrão. O cliente descreveu o espaço dos sonhos dele assim: "${userInput}".
+            Crie um breve conceito arquitetónico para ele. Seja criativo, elegante e use um tom convidativo (em português).
+            Estruture a sua resposta exatamente com os seguintes tópicos:
+            **Estilo Recomendado:** (Nome do estilo e breve explicação)
+            **Paleta de Cores:** (Cores principais e secundárias)
+            **Materiais Principais:** (Ex: Madeira de nogueira, cimento afagado, linho)
+            **A Atmosfera:** (Um parágrafo poético e inspirador sobre como será viver/estar nesse espaço)
+            Não use asteriscos para listas, apenas texto simples formatado.`;
+
+            // Implementação de "Exponential Backoff" para tratamento de erros
+            const maxRetries = 5;
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            let success = false;
+
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    // Usando o modelo gemini-3-flash-preview conforme as diretrizes
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }]
+                        })
+                    });
+
+                    if (!response.ok) throw new Error(`Erro HTTP: ${response.status}`);
+
+                    const data = await response.json();
+                    let text = data.candidates?.[0]?.content?.parts?.[0]?.text || "Não foi possível gerar o conceito no momento.";
+
+                    // Converter o markdown básico (**texto**) em HTML (<strong>texto</strong>)
+                    text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                    text = text.replace(/\n/g, '<br>');
+
+                    resultDiv.innerHTML = `<div class="ai-concept">${text}</div>
+                    <p style="margin-top: 20px; font-size: 14px; font-style: italic; border-top: 1px solid #ddd; padding-top: 10px;">Gostou desta ideia? Envie-nos uma mensagem no formulário abaixo para torná-la realidade!</p>`;
+                    success = true;
+                    break; 
+                } catch (error) {
+                    console.error("Tentativa de conexão falhou:", error);
+                    if (i === maxRetries - 1) {
+                        resultDiv.innerHTML = "<p style='color: #d9534f; text-align: center;'>Desculpe, os nossos servidores criativos estão muito ocupados no momento. Por favor, tente novamente em alguns instantes.</p>";
+                    } else {
+                        // Aguarda antes de tentar novamente (Exponential Backoff)
+                        await new Promise(resolve => setTimeout(resolve, delays[i]));
+                    }
+                }
+            }
+
+            // Restaurar botão
+            button.disabled = false;
+            button.style.opacity = "1";
+            button.innerHTML = "Gerar Conceito Mágico ✨";
+        }
+    </script>
+</body>
+</html>
